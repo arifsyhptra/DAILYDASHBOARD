@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Task</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 {
+      margin-bottom: 10px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 40px;
+    }
+    button {
+      margin: 5px 0;
+      padding: 5px 10px;
+    }
+    .done {
+      text-decoration: line-through;
+      color: gray;
+    }
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border: 2px solid #444;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+    .popup input, .popup textarea {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .overlay {
+      display: none;
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📌 Daftar Task</h2>
+  <table id="taskTable">
+    <thead>
+      <tr>
+        <th>✔</th>
+        <th>Task</th>
+        <th>Deskripsi</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="taskList"></tbody>
+  </table>
+  <button onclick="openTaskPopup()">+ Tambah Task</button>
+
+  <!-- POPUP TASK -->
+  <div class="overlay" id="overlay"></div>
+  <div class="popup" id="taskPopup">
+    <h3>Tambah Task</h3>
+    <input type="text" id="taskInput" placeholder="Nama task">
+    <textarea id="descInput" placeholder="Deskripsi"></textarea>
+    <button onclick="addTask()">Simpan</button>
+    <button onclick="closePopup()">Batal</button>
+  </div>
+
+<script>
+  const overlay = document.getElementById('overlay');
+  const taskPopup = document.getElementById('taskPopup');
+
+  function openTaskPopup() {
+    overlay.style.display = 'block';
+    taskPopup.style.display = 'block';
+  }
+  function closePopup() {
+    overlay.style.display = 'none';
+    taskPopup.style.display = 'none';
+  }
+
+  // === TASK ===
+  function addTask() {
+    const task = document.getElementById('taskInput').value.trim();
+    const desc = document.getElementById('descInput').value.trim();
+    if (task === "") return;
+    const table = document.getElementById('taskList');
+    const row = table.insertRow();
+    row.innerHTML = `
+      <td><input type="checkbox" onchange="toggleDone(this)"></td>
+      <td>${task}</td>
+      <td><pre style="margin:0">${desc}</pre></td>
+      <td>
+        <button onclick="editTask(this)">Edit</button>
+        <button onclick="deleteRow(this)">Hapus</button>
+      </td>
+    `;
+    closePopup();
+    document.getElementById('taskInput').value = "";
+    document.getElementById('descInput').value = "";
+  }
+
+  function toggleDone(checkbox) {
+    const row = checkbox.closest("tr");
+    if (checkbox.checked) {
+      row.classList.add("done");
+    } else {
+      row.classList.remove("done");
+    }
+  }
+
+  function editTask(btn) {
+    const row = btn.closest("tr");
+    const task = prompt("Edit Task:", row.cells[1].innerText);
+    const desc = prompt("Edit Deskripsi:", row.cells[2].innerText);
+    if (task !== null) row.cells[1].innerText = task;
+    if (desc !== null) row.cells[2].innerHTML = `<pre style="margin:0">${desc}</pre>`;
+  }
+
+  function deleteRow(btn) {
+    btn.closest("tr").remove();
+  }
+</script>
+
+</body>
+</html>

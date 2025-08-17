@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f4f6f9;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      flex: 1;
+      min-width: 220px;
+      max-width: 250px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      margin: 10px 0;
+      font-size: 2rem;
+      color: #007bff;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📊 Dashboard Saya</h1>
+
+  <div class="cards">
+    <a href="listtask.html" class="card">
+      <p>Task Belum Dikerjakan</p>
+      <h2 id="taskCount">0</h2>
+    </a>
+    <a href="listhutang.html" class="card">
+      <p>Total Hutang</p>
+      <h2 id="hutangTotal">Rp 0</h2>
+    </a>
+    <a href="english.html" class="card">
+      <p>Progress Bahasa Inggris</p>
+      <h2 id="englishProgress">0%</h2>
+    </a>
+  </div>
+
+  <div class="cards">
+    <a href="journal.html" class="card">
+      <p>Journal</p>
+      <h2>✍️</h2>
+    </a>
+    <a href="shopee.html" class="card">
+      <p>Shopee</p>
+      <h2>🛒</h2>
+    </a>
+    <a href="health.html" class="card">
+      <p>Health</p>
+      <h2>💪</h2>
+    </a>
+  </div>
+
+  <script>
+    // contoh simulasi data (nanti bisa diganti ambil dari localStorage)
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    let hutang = JSON.parse(localStorage.getItem("hutang")) || [];
+    let english = JSON.parse(localStorage.getItem("englishProgress")) || 0;
+
+    // update data ke dashboard
+    document.getElementById("taskCount").innerText = tasks.filter(t => !t.done).length;
+    let totalHutang = hutang.reduce((sum, h) => sum + (parseInt(h.nominal) || 0), 0);
+    document.getElementById("hutangTotal").innerText = "Rp " + totalHutang.toLocaleString();
+    document.getElementById("englishProgress").innerText = english + "%";
+  </script>
+
+</body>
+</html>
